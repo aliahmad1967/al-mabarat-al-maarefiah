@@ -18,6 +18,9 @@ export default {
 			}
 		},
 		extend: {
+			fontFamily: {
+				arabic: ['Noto Sans Arabic', 'sans-serif'],
+			},
 			colors: {
 				border: 'hsl(var(--border))',
 				input: 'hsl(var(--input))',
@@ -26,11 +29,20 @@ export default {
 				foreground: 'hsl(var(--foreground))',
 				primary: {
 					DEFAULT: 'hsl(var(--primary))',
-					foreground: 'hsl(var(--primary-foreground))'
+					foreground: 'hsl(var(--primary-foreground))',
+					glow: 'hsl(var(--primary-glow))'
 				},
 				secondary: {
 					DEFAULT: 'hsl(var(--secondary))',
 					foreground: 'hsl(var(--secondary-foreground))'
+				},
+				success: {
+					DEFAULT: 'hsl(var(--success))',
+					foreground: 'hsl(var(--success-foreground))'
+				},
+				warning: {
+					DEFAULT: 'hsl(var(--warning))',
+					foreground: 'hsl(var(--warning-foreground))'
 				},
 				destructive: {
 					DEFAULT: 'hsl(var(--destructive))',
@@ -51,6 +63,18 @@ export default {
 				card: {
 					DEFAULT: 'hsl(var(--card))',
 					foreground: 'hsl(var(--card-foreground))'
+				},
+				'game-zone': {
+					science: 'hsl(var(--game-zone-science))',
+					history: 'hsl(var(--game-zone-history))',
+					sports: 'hsl(var(--game-zone-sports))',
+					arts: 'hsl(var(--game-zone-arts))',
+					puzzles: 'hsl(var(--game-zone-puzzles))',
+					general: 'hsl(var(--game-zone-general))',
+					geography: 'hsl(var(--game-zone-geography))',
+					religion: 'hsl(var(--game-zone-religion))',
+					language: 'hsl(var(--game-zone-language))',
+					technology: 'hsl(var(--game-zone-technology))'
 				},
 				sidebar: {
 					DEFAULT: 'hsl(var(--sidebar-background))',

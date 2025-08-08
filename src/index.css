@@ -1,42 +1,86 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@300;400;500;600;700;800&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
-*/
+/* Arabic RTL Knowledge Race Game Design System */
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 222.2 84% 4.9%;
-
+    /* Game Background Colors */
+    --background: 222 47% 95%;
+    --foreground: 224 71% 4%;
+    
+    /* Card & UI Elements */
     --card: 0 0% 100%;
-    --card-foreground: 222.2 84% 4.9%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 222.2 84% 4.9%;
-
-    --primary: 222.2 47.4% 11.2%;
-    --primary-foreground: 210 40% 98%;
-
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222.2 47.4% 11.2%;
-
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
-
-    --accent: 210 40% 96.1%;
-    --accent-foreground: 222.2 47.4% 11.2%;
-
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
-
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 222.2 84% 4.9%;
-
-    --radius: 0.5rem;
+    --card-foreground: 224 71% 4%;
+    
+    /* Game Primary Colors - Vibrant Orange */
+    --primary: 20 95% 55%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 20 100% 70%;
+    
+    /* Game Secondary Colors - Deep Purple */
+    --secondary: 260 75% 45%;
+    --secondary-foreground: 0 0% 100%;
+    
+    /* Game Success Colors - Green */
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+    
+    /* Game Warning Colors - Yellow */
+    --warning: 45 93% 47%;
+    --warning-foreground: 224 71% 4%;
+    
+    /* Game Error Colors - Red */
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    
+    /* Game Accent Colors - Bright Blue */
+    --accent: 217 91% 60%;
+    --accent-foreground: 0 0% 100%;
+    
+    /* UI Elements */
+    --muted: 210 40% 96%;
+    --muted-foreground: 215 16% 47%;
+    --border: 214 32% 91%;
+    --input: 214 32% 91%;
+    --ring: 20 95% 55%;
+    
+    /* Game Specific Colors */
+    --game-zone-science: 200 100% 50%;
+    --game-zone-history: 30 100% 50%;
+    --game-zone-sports: 120 100% 40%;
+    --game-zone-arts: 300 100% 60%;
+    --game-zone-puzzles: 270 100% 55%;
+    --game-zone-general: 180 100% 45%;
+    --game-zone-geography: 90 100% 45%;
+    --game-zone-religion: 60 100% 50%;
+    --game-zone-language: 240 100% 60%;
+    --game-zone-technology: 330 100% 55%;
+    
+    /* Gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(20 95% 55%), hsl(20 100% 70%));
+    --gradient-secondary: linear-gradient(135deg, hsl(260 75% 45%), hsl(280 75% 55%));
+    --gradient-success: linear-gradient(135deg, hsl(142 76% 36%), hsl(142 76% 46%));
+    --gradient-game-bg: linear-gradient(135deg, hsl(222 47% 95%), hsl(210 40% 96%));
+    --gradient-map: linear-gradient(180deg, hsl(200 100% 85%), hsl(180 100% 90%));
+    
+    /* Shadows */
+    --shadow-game: 0 8px 32px -8px hsl(20 95% 55% / 0.3);
+    --shadow-zone: 0 4px 16px -4px hsl(var(--game-zone-science) / 0.4);
+    --shadow-card: 0 4px 20px -4px hsl(224 71% 4% / 0.1);
+    --shadow-glow: 0 0 30px hsl(20 100% 70% / 0.6);
+    
+    /* Border Radius */
+    --radius: 1rem;
+    --radius-lg: 1.5rem;
+    --radius-xl: 2rem;
+    
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
 
     --sidebar-background: 0 0% 98%;
 
@@ -100,6 +144,101 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-arabic;
+    direction: rtl;
+  }
+  
+  html {
+    direction: rtl;
+  }
+}
+
+@layer components {
+  /* Game UI Components */
+  .game-card {
+    @apply bg-card rounded-xl shadow-[var(--shadow-card)] border border-border;
+  }
+  
+  .game-button {
+    @apply px-6 py-3 rounded-lg font-semibold transition-[var(--transition-smooth)] shadow-lg;
+  }
+  
+  .game-button-primary {
+    @apply game-button bg-[var(--gradient-primary)] text-primary-foreground shadow-[var(--shadow-game)] hover:scale-105 hover:shadow-[var(--shadow-glow)];
+  }
+  
+  .game-button-secondary {
+    @apply game-button bg-[var(--gradient-secondary)] text-secondary-foreground hover:scale-105;
+  }
+  
+  .game-zone {
+    @apply rounded-xl shadow-lg cursor-pointer transition-[var(--transition-bounce)] hover:scale-110 active:scale-95;
+  }
+  
+  .game-zone-locked {
+    @apply opacity-60 grayscale hover:grayscale-0 hover:opacity-100;
+  }
+  
+  .game-zone-unlocked {
+    @apply shadow-[var(--shadow-glow)] animate-pulse;
+  }
+  
+  .progress-bar {
+    @apply w-full h-3 bg-muted rounded-full overflow-hidden;
+  }
+  
+  .progress-fill {
+    @apply h-full bg-[var(--gradient-primary)] transition-[var(--transition-smooth)] rounded-full;
+  }
+  
+  .modal-backdrop {
+    @apply fixed inset-0 bg-black/50 z-40 animate-fade-in;
+  }
+  
+  .modal-content {
+    @apply fixed top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 z-50 animate-scale-in;
+  }
+}
+
+@layer utilities {
+  /* RTL Utilities */
+  .font-arabic {
+    font-family: 'Noto Sans Arabic', sans-serif;
+  }
+  
+  /* Animation Keyframes */
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  
+  @keyframes scale-in {
+    from { 
+      opacity: 0; 
+      transform: translate(-50%, -50%) scale(0.9);
+    }
+    to { 
+      opacity: 1; 
+      transform: translate(-50%, -50%) scale(1);
+    }
+  }
+  
+  @keyframes bounce-in {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.05); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  
+  .animate-fade-in {
+    animation: fade-in 0.3s ease-out;
+  }
+  
+  .animate-scale-in {
+    animation: scale-in 0.3s ease-out;
+  }
+  
+  .animate-bounce-in {
+    animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
   }
 }
