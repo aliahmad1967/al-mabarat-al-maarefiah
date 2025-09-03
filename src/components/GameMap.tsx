@@ -11,7 +11,7 @@ const GameMap: React.FC<GameMapProps> = ({ completedZones, onZoneClick }) => {
   const isZoneUnlocked = (zoneId: GameZone): boolean => {
     if (zoneId === 'science') return true; // First zone is always unlocked
     
-    const zoneOrder: GameZone[] = ['science', 'history', 'sports', 'arts', 'puzzles', 'general', 'geography', 'religion', 'language', 'technology'];
+    const zoneOrder: GameZone[] = ['science', 'history', 'sports', 'arts', 'puzzles', 'general', 'geography', 'religion', 'language', 'technology', 'iq'];
     const currentIndex = zoneOrder.indexOf(zoneId);
     
     if (currentIndex === 0) return true;
@@ -23,7 +23,7 @@ const GameMap: React.FC<GameMapProps> = ({ completedZones, onZoneClick }) => {
   };
 
   return (
-    <div className="relative w-full h-96 bg-gradient-to-b from-blue-200 via-green-200 to-yellow-200 rounded-xl overflow-hidden shadow-lg">
+    <div className="relative w-full h-96 md:h-96 bg-gradient-to-b from-blue-200 via-green-200 to-yellow-200 rounded-xl overflow-hidden shadow-lg">
       {/* Background decorative elements */}
       <div className="absolute inset-0 opacity-20">
         <div className="absolute top-4 left-8 w-6 h-6 bg-white rounded-full"></div>
@@ -73,7 +73,7 @@ const GameMap: React.FC<GameMapProps> = ({ completedZones, onZoneClick }) => {
         return (
           <button
             key={zone.id}
-            className={`absolute transform -translate-x-1/2 -translate-y-1/2 w-16 h-16 rounded-full border-4 border-white shadow-lg transition-all duration-300 z-10 ${
+            className={`absolute transform -translate-x-1/2 -translate-y-1/2 w-12 h-12 md:w-16 md:h-16 rounded-full border-2 md:border-4 border-white shadow-lg transition-all duration-300 z-10 ${
               completed
                 ? 'bg-success shadow-glow animate-bounce-in'
                 : unlocked
@@ -90,7 +90,7 @@ const GameMap: React.FC<GameMapProps> = ({ completedZones, onZoneClick }) => {
             title={zone.name}
           >
             <div className="flex flex-col items-center justify-center h-full">
-              <span className="text-2xl mb-1">{zone.icon}</span>
+              <span className="text-lg md:text-2xl mb-0 md:mb-1">{zone.icon}</span>
               {completed && (
                 <span className="absolute -bottom-1 -right-1 text-yellow-400 text-lg">
                   ✨
@@ -99,7 +99,7 @@ const GameMap: React.FC<GameMapProps> = ({ completedZones, onZoneClick }) => {
             </div>
             
             {/* Zone name label */}
-            <div className="absolute top-full mt-2 left-1/2 transform -translate-x-1/2 bg-white px-2 py-1 rounded-lg shadow-md text-xs font-semibold text-center whitespace-nowrap">
+            <div className="absolute top-full mt-1 md:mt-2 left-1/2 transform -translate-x-1/2 bg-white px-1 md:px-2 py-0.5 md:py-1 rounded-md md:rounded-lg shadow-md text-xs md:text-xs font-semibold text-center whitespace-nowrap max-w-20 md:max-w-none overflow-hidden text-ellipsis">
               {zone.name}
             </div>
           </button>
