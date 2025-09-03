@@ -63,7 +63,7 @@ const GameOverScreen: React.FC<GameOverScreenProps> = ({ gameState, onPlayAgain 
                 <div className="text-sm opacity-80">نقاطك</div>
               </div>
               <div>
-                <div className="text-2xl font-bold">{gameState.completedZones.length}/10</div>
+                <div className="text-2xl font-bold">{gameState.completedZones.length}/11</div>
                 <div className="text-sm opacity-80">المناطق المكتملة</div>
               </div>
             </div>
@@ -80,7 +80,7 @@ const GameOverScreen: React.FC<GameOverScreenProps> = ({ gameState, onPlayAgain 
           <div className="mb-6">
             <ShareButton 
               score={gameState.score} 
-              totalZones={10} 
+              totalZones={11} 
               playerWon={gameState.playerWon} 
             />
           </div>

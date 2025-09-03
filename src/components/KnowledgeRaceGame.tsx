@@ -88,7 +88,7 @@ const KnowledgeRaceGame: React.FC = () => {
             </div>
             
             <div className="text-sm text-muted-foreground">
-              <strong>المجالات:</strong> العلوم • التاريخ • الرياضة • الفنون • الألغاز • معلومات عامة • جغرافيا • دين • لغة عربية • تكنولوجيا
+              <strong>المجالات:</strong> العلوم • التاريخ • الرياضة • الفنون • الألغاز • معلومات عامة • جغرافيا • دين • لغة عربية • تكنولوجيا • اختبار الذكاء
             </div>
           </div>
 
@@ -114,8 +114,18 @@ const KnowledgeRaceGame: React.FC = () => {
         <div className="game-card p-4 mb-6">
           <div className="flex justify-between items-center mb-4">
             <h1 className="text-2xl font-bold text-primary">🏁 السباق المعرفي</h1>
-            <div className="text-lg font-semibold">
-              النقاط: <span className="text-primary">{gameState.score}</span>
+            <div className="flex items-center gap-4">
+              <div className="text-lg font-semibold">
+                النقاط: <span className="text-primary">{gameState.score}</span>
+              </div>
+              <Button
+                onClick={resetGame}
+                variant="outline"
+                size="sm"
+                className="text-sm"
+              >
+                🔄 إعادة التشغيل
+              </Button>
             </div>
           </div>
 

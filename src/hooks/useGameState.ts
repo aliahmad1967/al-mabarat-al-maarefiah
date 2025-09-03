@@ -79,7 +79,7 @@ export const useGameState = () => {
       };
 
       // Check if game is completed
-      if (newState.completedZones.length === 10) {
+      if (newState.completedZones.length === 11) {
         newState.gameCompleted = true;
         newState.playerWon = newState.playerProgress > newState.botProgress;
         

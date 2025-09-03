@@ -59,6 +59,7 @@
     --game-zone-religion: 60 100% 50%;
     --game-zone-language: 240 100% 60%;
     --game-zone-technology: 330 100% 55%;
+    --game-zone-iq: 295 71% 45%;
     
     /* Gradients */
     --gradient-primary: linear-gradient(135deg, hsl(20 95% 55%), hsl(20 100% 70%));

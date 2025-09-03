@@ -12,7 +12,7 @@ const ShareButton: React.FC<ShareButtonProps> = ({ score, totalZones, playerWon 
   const shareText = `🏆 لقد ${playerWon ? 'فزت' : 'لعبت'} في السباق المعرفي!
 📊 النتيجة: ${score}/${totalZones * 10}
 🎯 ${playerWon ? 'تمكنت من هزيمة الروبوت!' : 'محاولة رائعة!'}
-🧠 اختبر معلوماتك في 10 مجالات مختلفة!
+🧠 اختبر معلوماتك في ${totalZones} مجالاً مختلفاً!
 
 #السباق_المعرفي #تحدي_المعرفة`;
 

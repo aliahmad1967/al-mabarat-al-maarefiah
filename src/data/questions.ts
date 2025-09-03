@@ -230,6 +230,36 @@ export const questionsDatabase: Question[] = [
     correctAnswer: 1,
     category: 'technology'
   },
+
+  // اختبار الذكاء
+  {
+    id: 'iq_1',
+    text: 'ما العدد التالي في السلسلة: 2, 6, 12, 20, 30, ؟',
+    options: ['40', '42', '44', '38'],
+    correctAnswer: 1,
+    category: 'iq'
+  },
+  {
+    id: 'iq_2',
+    text: 'إذا كان A = 1، B = 2، C = 3... فما قيمة كلمة "CAT"؟',
+    options: ['24', '23', '25', '22'],
+    correctAnswer: 0,
+    category: 'iq'
+  },
+  {
+    id: 'iq_3',
+    text: 'أي من الأشكال التالية لا ينتمي للمجموعة: مثلث، مربع، دائرة، مكعب؟',
+    options: ['مثلث', 'مربع', 'دائرة', 'مكعب'],
+    correctAnswer: 3,
+    category: 'iq'
+  },
+  {
+    id: 'iq_4',
+    text: 'إذا استغرقت 5 آلات 5 دقائق لصنع 5 قطع، كم تستغرق 100 آلة لصنع 100 قطعة؟',
+    options: ['5 دقائق', '10 دقائق', '20 دقيقة', '100 دقيقة'],
+    correctAnswer: 0,
+    category: 'iq'
+  }
 ];
 
 export const getRandomQuestionByCategory = (category: string): Question | null => {

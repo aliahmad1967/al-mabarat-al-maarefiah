@@ -90,11 +90,20 @@ export const gameZones: ZoneInfo[] = [
     position: { x: 85, y: 35 },
     unlocked: false,
     completed: false
+  },
+  {
+    id: 'iq',
+    name: 'اختبار الذكاء',
+    icon: '🧠',
+    color: 'hsl(var(--game-zone-iq))',
+    position: { x: 15, y: 85 },
+    unlocked: false,
+    completed: false
   }
 ];
 
 export const getNextUnlockedZone = (completedZones: GameZone[]): ZoneInfo | null => {
-  const zoneOrder: GameZone[] = ['science', 'history', 'sports', 'arts', 'puzzles', 'general', 'geography', 'religion', 'language', 'technology'];
+  const zoneOrder: GameZone[] = ['science', 'history', 'sports', 'arts', 'puzzles', 'general', 'geography', 'religion', 'language', 'technology', 'iq'];
   
   for (const zoneId of zoneOrder) {
     if (!completedZones.includes(zoneId)) {

@@ -16,7 +16,8 @@ export type GameZone =
   | 'geography'
   | 'religion' 
   | 'language'
-  | 'technology';
+  | 'technology'
+  | 'iq';
 
 export interface ZoneInfo {
   id: GameZone;
